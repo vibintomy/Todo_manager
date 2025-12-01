@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:task_manager/core/widgets/custom_form_field.dart';
 import 'package:task_manager/core/widgets/custom_text.dart';
 import 'package:task_manager/features/auth/presentation/bloc/login_bloc/login_bloc.dart';
@@ -59,6 +60,9 @@ class _AuthPageState extends State<AuthPage> {
                 ),
               );
             } else if (state is AuthSuccess) {
+              SharedPreferences.getInstance().then((prefs) {
+                    prefs.setBool('isLoggedIn', true);
+                  });
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: CustomText(text: state.message, color: Colors.white),

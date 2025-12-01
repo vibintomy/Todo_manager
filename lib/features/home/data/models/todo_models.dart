@@ -25,7 +25,7 @@ class TodoModel {
       completed: json['completed'] ?? false,
       priority: json['priority'] ?? 'low',
       category: json['category'] ?? '',
-      dueDate: json['dueDate'],
+      dueDate: json['createdAt'],
     );
   }
 

@@ -4,8 +4,6 @@ import 'dart:convert';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:task_manager/features/auth/domain/usecases/login_usecases.dart';
-import 'package:task_manager/features/auth/domain/usecases/signup_usecases.dart';
 import 'package:task_manager/features/auth/presentation/bloc/login_bloc/login_event.dart';
 import 'package:task_manager/features/auth/presentation/bloc/login_bloc/login_state.dart';
 class AuthBloc extends Bloc<AuthEvent, AuthState> {

@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_manager/core/constants/colors.dart';
 import 'package:task_manager/core/widgets/custom_form_field.dart';
 import 'package:task_manager/core/widgets/custom_text.dart';
 import 'package:task_manager/features/home/domain/entities/todo_entity.dart';
@@ -44,12 +45,12 @@ class _EditTodoPageState extends State<EditTodoPage> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: Colors.blueAccent,
-              onPrimary: Colors.white,
+              colorScheme: ColorScheme.light(
+              primary: AppColors.blueAccent,
+              onPrimary: AppColors.white,
             ),
           ),
-          child: child!,
+          child: child!,  
         );
       },
     );
@@ -63,7 +64,7 @@ class _EditTodoPageState extends State<EditTodoPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: CustomText(text: "Title cannot be empty", color: Colors.white),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.red,
         ),
       );
       return;
@@ -132,24 +133,24 @@ class _EditTodoPageState extends State<EditTodoPage> {
                 // Priority Dropdown
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.grey[50],
+                    color: AppColors().grey50,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey[300]!),
+                    border: Border.all(color: AppColors().grey300),
                   ),
                   child: DropdownButtonFormField<String>(
                     value: _priority,
                     decoration: const InputDecoration(
                       labelText: "Priority",
-                      prefixIcon: Icon(Icons.flag_outlined, color: Colors.redAccent),
+                      prefixIcon: Icon(Icons.flag_outlined, color: AppColors.redAccent),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(horizontal: 16),
                     ),
                     items: ["low", "medium", "high"].map((p) {
                       final color = p == "high"
-                          ? Colors.red
+                          ? AppColors.red
                           : p == "medium"
-                              ? Colors.orange
-                              : Colors.green;
+                              ? AppColors.orange
+                              : AppColors.green;
                       return DropdownMenuItem(
                         value: p,
                         child: Row(
@@ -172,15 +173,15 @@ class _EditTodoPageState extends State<EditTodoPage> {
                 // Category Dropdown
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.grey[50],
+                    color: AppColors().grey50,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey[300]!),
+                    border: Border.all(color: AppColors().grey300),
                   ),
                   child: DropdownButtonFormField<String>(
                     value: _category,
                     decoration: const InputDecoration(
                       labelText: "Category",
-                      prefixIcon: Icon(Icons.category_outlined, color: Colors.purple),
+                      prefixIcon: Icon(Icons.category_outlined, color: AppColors.purple),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(horizontal: 16),
                     ),
@@ -205,9 +206,9 @@ class _EditTodoPageState extends State<EditTodoPage> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
                     decoration: BoxDecoration(
-                      color: Colors.grey[50],
+                      color: AppColors().grey50,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.grey[300]!),
+                      border: Border.all(color: AppColors().grey300),
                     ),
                     child: Row(
                       children: [
@@ -221,7 +222,7 @@ class _EditTodoPageState extends State<EditTodoPage> {
                             fontSize: 16,
                             color: _selectedDate == null
                                 ? Colors.grey[600]
-                                : Colors.black87,
+                                : AppColors.black87,
                             fontWeight:
                                 _selectedDate == null ? FontWeight.normal : FontWeight.w500,
                           ),
@@ -243,7 +244,7 @@ class _EditTodoPageState extends State<EditTodoPage> {
                   child: ElevatedButton(
                     onPressed: _submit,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black,
+                      backgroundColor: AppColors.black,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -253,7 +254,7 @@ class _EditTodoPageState extends State<EditTodoPage> {
                       text: "Save Changes",
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: AppColors.white,
                     ),
                   ),
                 ),
