@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_manager/core/constants/colors.dart';
 import 'package:task_manager/core/widgets/custom_form_field.dart';
 import 'package:task_manager/core/widgets/custom_text.dart';
 import 'package:task_manager/features/home/presentation/bloc/todo_bloc.dart';
@@ -32,10 +33,10 @@ class _AddTodoPageState extends State<AddTodoPage> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: Colors.blueAccent,
-              onPrimary: Colors.white,
-              surface: Colors.white,
+            colorScheme: ColorScheme.light(
+              primary: AppColors.blueAccent,
+              onPrimary: AppColors.white,
+              surface: AppColors.white,
             ),
           ),
           child: child!,
@@ -98,7 +99,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                     controller: _titleController,
                     prefixIcon: const Icon(
                       Icons.title,
-                      color: Colors.blueAccent,
+                      color: AppColors.blueAccent,
                     ),
                     keyboardType: TextInputType.text,
 
@@ -121,9 +122,9 @@ class _AddTodoPageState extends State<AddTodoPage> {
                   // Priority Dropdown
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.grey[50],
+                      color: AppColors().grey50,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.grey[300]!),
+                      border: Border.all(color:  AppColors().grey300),
                     ),
                     child: DropdownButtonFormField<String>(
                       value: _priority,
@@ -131,17 +132,17 @@ class _AddTodoPageState extends State<AddTodoPage> {
                         labelText: "Priority",
                         prefixIcon: Icon(
                           Icons.flag_outlined,
-                          color: Colors.redAccent,
+                          color: AppColors.redAccent,
                         ),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(horizontal: 16),
                       ),
                       items: ["low", "medium", "high"].map((p) {
                         final color = p == "high"
-                            ? Colors.red
+                            ? AppColors.red
                             : p == "medium"
-                            ? Colors.orange
-                            : Colors.green;
+                            ? AppColors.orange
+                            : AppColors.green;
                         return DropdownMenuItem(
                           value: p,
                           child: Row(
@@ -164,9 +165,9 @@ class _AddTodoPageState extends State<AddTodoPage> {
                   // Category Dropdown
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.grey[50],
+                      color: AppColors().grey50,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.grey[300]!),
+                      border: Border.all(color: AppColors().grey300),
                     ),
                     child: DropdownButtonFormField<String>(
                       value: _category,
@@ -174,7 +175,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                         labelText: "Category",
                         prefixIcon: Icon(
                           Icons.category_outlined,
-                          color: Colors.purple,
+                          color: AppColors.purple,
                         ),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(horizontal: 16),
@@ -205,15 +206,15 @@ class _AddTodoPageState extends State<AddTodoPage> {
                         horizontal: 16,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.grey[50],
+                        color: AppColors().grey50,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.grey[300]!),
+                        border: Border.all(color: AppColors().grey300),
                       ),
                       child: Row(
                         children: [
                           const Icon(
                             Icons.calendar_today,
-                            color: Colors.blueAccent,
+                            color: AppColors.blueAccent,
                           ),
                           const SizedBox(width: 12),
                           CustomText(
@@ -223,7 +224,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                             fontSize: 16,
                             color: _selectedDate == null
                                 ? Colors.grey[600]
-                                : Colors.black87,
+                                : AppColors.black87,
                             fontWeight: _selectedDate == null
                                 ? FontWeight.normal
                                 : FontWeight.w500,
@@ -247,7 +248,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                     child: ElevatedButton(
                       onPressed: _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
+                        backgroundColor: AppColors.black,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
